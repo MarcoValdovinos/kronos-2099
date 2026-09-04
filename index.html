@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRONOS 2099 — El Portal de las 11 Dimensiones | Marco Valdovinos</title>
+    <meta name="description" content="Kronos 2099: Viaje a través de las 11 dimensiones. Frecuencia 369, SYNCRO VALDOVINOS, el legado del Arquitecto.">
+    <style>
+        :root {
+            --gold: #d4a943;
+            --gold-bright: #f0d060;
+            --gold-dim: #a08030;
+            --bg-deep: #000005;
+            --bg-space: #050510;
+            --bg-card: #0a0a1a;
+            --text: #e8e0d0;
+            --text-dim: #a09880;
+            --text-faint: #605848;
+            --border: #1a1520;
+            --font-display: 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            --glow-gold: 0 0 30px rgba(212, 169, 67, 0.3);
+            --glow-gold-strong: 0 0 60px rgba(212, 169, 67, 0.5);
+            --dim-1: #ff3333;
+            --dim-2: #ff7733;
+            --dim-3: #ffcc33;
+            --dim-4: #88ff44;
+            --dim-5: #33ffcc;
+            --dim-6: #33ccff;
+            --dim-7: #3366ff;
+            --dim-8: #8833ff;
+            --dim-9: #cc33ff;
+            --dim-10: #ff33cc;
+            --dim-11: #f0d060;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: var(--bg-deep);
+            color: var(--text);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        ::selection {
+            background: var(--gold-dim);
+            color: var(--bg-deep);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-deep);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dim);
+            border-radius: 3px;
+        }
+
+        /* ==== STARFIELD ==== */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, #050510 0%, #000005 100%);
+        }
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--dur, 3s) ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(0.7);
+            }
+            50% {
+                opacity: 0.95;
+                transform: scale(1.4);
+            }
+        }
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.12;
+            animation: nebula-drift 25s ease-in-out infinite alternate;
+        }
+        @keyframes nebula-drift {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(60px, -40px) scale(1.3);
+            }
+        }
+        .shooting-star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.5);
+            animation: shoot 4s ease-out infinite;
+            opacity: 0;
+        }
+        @keyframes shoot {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) rotate(-45deg);
+            }
+            5% {
+                opacity: 1;
+            }
+            20% {
+                opacity: 1;
+                transform: translate(-300px, 300px) rotate(-45deg);
+            }
+            25% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-300px, 300px) rotate(-45deg);
+            }
+        }
+
+        /* ==== NAVBAR ==== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(0, 0, 5, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 0;
+        }
+        .navbar-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .navbar-logo {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 0.25em;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-logo svg {
+            width: 28px;
+            height: 28px;
+        }
+        .navbar-logo span {
+            color: var(--gold-bright);
+            text-shadow: var(--glow-gold);
+        }
+        .navbar-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+        .navbar-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+            padding: 4px 0;
+        }
+        .navbar-links a:hover {
+            color: var(--gold-bright);
+        }
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .navbar-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ==== HERO ==== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            padding: 40px 20px;
+            max-width: 900px;
+        }
+        .hero-orbit {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 30px;
+            position: relative;
+            animation: rotate-slow 45s linear infinite;
+        }
+        @keyframes rotate-slow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .hero-orbit svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 25px rgba(212, 169, 67, 0.5));
+        }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            color: var(--gold-bright);
+            letter-spacing: 0.15em;
+            text-shadow: var(--glow-gold-strong);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+        .hero h1 .dim-highlight {
+            color: #fff;
+            text-shadow: 0 0 60px rgba(255, 255, 255, 0.6);
+            animation: pulse-white 2s ease-in-out infinite;
+        }
+        @keyframes pulse-white {
+            0%,
+            100% {
+                text-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+            }
+            50% {
+                text-shadow: 0 0 70px rgba(255, 255, 255, 0.8);
+            }
+        }
+        .hero-subtitle {
+            font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+            color: var(--text-dim);
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        .hero-description {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: var(--text);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 169, 67, 0.08);
+            border: 1px solid var(--gold-dim);
+            padding: 10px 28px;
+            border-radius: 50px;
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 0.25em;
+            margin-top: 15px;
+            box-shadow: var(--glow-gold);
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold-dim);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(12px);
+            }
+        }
+
+        /* ==== DIMENSIONS SECTION ==== */
+        .dims-section {
+            padding: 60px 0 100px;
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .dims-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        .dims-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .dims-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--gold-bright);
+            letter-spacing: 0.2em;
+            text-shadow: var(--glow-gold);
+            margin-bottom: 10px;
+        }
+        .dims-header p {
+            color: var(--text-dim);
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        /* Portal Layout */
+        .dims-portal {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            position: relative;
+        }
+        .dim-portal-card {
+            width: calc(20% - 18px);
+            min-width: 170px;
+            aspect-ratio: 1 / 1.15;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            text-align: center;
+        }
+        .dim-portal-card:hover {
+            border-color: var(--dim-color, var(--gold));
+            box-shadow: 0 0 40px rgba(212, 169, 67, 0.25), 0 0 80px rgba(212, 169, 67, 0.1);
+            transform: translateY(-8px) scale(1.02);
+        }
+        .dim-portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--dim-color, var(--gold)), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .dim-portal-card:hover::before {
+            opacity: 1;
+        }
+        .dim-portal-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, var(--dim-color, var(--gold)) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        .dim-portal-card:hover::after {
+            opacity: 0.08;
+        }
+        .dim-portal-number {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            color: var(--dim-color, var(--gold));
+            text-shadow: 0 0 20px var(--dim-color, var(--gold));
+            line-height: 1;
+            font-weight: bold;
+            margin-bottom: 8px;
+            transition: all 0.4s;
+        }
+        .dim-portal-card:hover .dim-portal-number {
+            transform: scale(1.2);
+            text-shadow: 0 0 40px var(--dim-color, var(--gold));
+        }
+        .dim-portal-name {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--text);
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+            transition: color 0.4s;
+        }
+        .dim-portal-card:hover .dim-portal-name {
+            color: var(--dim-color, var(--gold-bright));
+        }
+        .dim-portal-symbol {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            transition: all 0.4s;
+            margin-top: 4px;
+        }
+        .dim-portal-card:hover .dim-portal-symbol {
+            color: var(--dim-color, var(--gold));
+            transform: scale(1.3);
+        }
+        .dim-portal-tag {
+            font-size: 0.6rem;
+            color: var(--text-faint);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        /* Central 11th dimension card */
+        .dim-portal-card.dim-central {
+            width: calc(20% - 18px);
+            min-width: 170px;
+            border-color: var(--gold);
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1020 50%, #0a0a1a 100%);
+            box-shadow: 0 0 60px rgba(212, 169, 67, 0.3);
+            border-width: 2px;
+        }
+        .dim-portal-card.dim-central .dim-portal-number {
+            font-size: 3.8rem;
+            color: var(--gold-bright);
+            text-shadow: 0 0 40px var(--gold-bright);
+        }
+        .dim-portal-card.dim-central:hover {
+            box-shadow: 0 0 80px rgba(212, 169, 67, 0.5);
+            border-color: var(--gold-bright);
+        }
+
+        /* ==== MODAL ==== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(12px);
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--dim-color, var(--gold-dim));
+            border-radius: 24px;
+            padding: 45px 40px;
+            max-width: 650px;
+            width: 92%;
+            max-height: 88vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 0 80px var(--dim-color, var(--gold-dim));
+            animation: modal-in 0.4s ease-out;
+        }
+        @keyframes modal-in {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: var(--dim-color, var(--gold));
+            font-size: 2.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            line-height: 1;
+        }
+        .modal-close:hover {
+            transform: rotate(90deg) scale(1.2);
+            color: var(--gold-bright);
+        }
+        .modal-dim-number {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            color: var(--dim-color, var(--gold));
+            text-align: center;
+            text-shadow: 0 0 40px var(--dim-color, var(--gold));
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        .modal-dim-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--text);
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+        .modal-dim-tag {
+            text-align: center;
+            color: var(--dim-color, var(--gold));
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        .modal-dim-text {
+            color: var(--text);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        .modal-dim-text p {
+            margin-bottom: 15px;
+        }
+        .modal-dim-kronos {
+            border-top: 1px solid var(--border);
+            margin-top: 25px;
+            padding-top: 20px;
+            color: var(--text-dim);
+            font-style: italic;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--dim-color, var(--gold));
+            padding-left: 18px;
+        }
+
+        /* ==== STORY BLOCKS ==== */
+        .story-section {
+            padding: 60px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .story-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .story-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 35px 30px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+        .story-block:hover {
+            border-color: var(--gold-dim);
+            box-shadow: var(--glow-gold);
+        }
+        .story-block::before {
+            content: '◆';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 1.2rem;
+            background: var(--bg-card);
+            padding: 0 8px;
+        }
+        .story-block h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--gold-bright);
+            margin-bottom: 18px;
+            text-align: center;
+            letter-spacing: 0.05em;
+        }
+        .story-block p {
+            color: var(--text);
+            margin-bottom: 12px;
+            line-height: 1.75;
+            font-size: 0.95rem;
+        }
+        .story-block .quote {
+            border-left: 3px solid var(--gold);
+            padding-left: 18px;
+            margin: 18px 0;
+            font-style: italic;
+            color: var(--gold-bright);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        .story-block .quote-author {
+            font-style: normal;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        /* ==== KITTENS ==== */
+        .kittens-section {
+            padding: 60px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .kittens-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .kittens-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        .kitten-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 15px 12px;
+            text-align: center;
+            transition: all 0.4s;
+            width: 100px;
+            cursor: default;
+        }
+        .kitten-card:hover {
+            border-color: var(--gold);
+            box-shadow: var(--glow-gold);
+            transform: translateY(-3px);
+        }
+        .kitten-icon {
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+        }
+        .kitten-name {
+            color: var(--gold);
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+        }
+
+        /* ==== FOOTER ==== */
+        footer {
+            text-align: center;
+            padding: 40px 20px 25px;
+            border-top: 1px solid var(--border);
+            color: var(--text-faint);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 0, 5, 0.8);
+        }
+        footer .footer-seal {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+        footer p {
+            margin-bottom: 6px;
+        }
+        footer .footer-code {
+            color: var(--gold-dim);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.2em;
+            font-size: 0.9rem;
+        }
+
+        /* ==== RESPONSIVE ==== */
+        @media (max-width: 1100px) {
+            .dim-portal-card {
+                width: calc(25% - 18px);
+                min-width: 140px;
+            }
+            .dim-portal-card.dim-central {
+                width: calc(25% - 18px);
+            }
+        }
+        @media (max-width: 768px) {
+            .dim-portal-card {
+                width: calc(33.33% - 18px);
+                min-width: 120px;
+                aspect-ratio: 1 / 1.1;
+                padding: 12px;
+            }
+            .dim-portal-card.dim-central {
+                width: calc(33.33% - 18px);
+            }
+            .dim-portal-number {
+                font-size: 2.4rem;
+            }
+            .dim-portal-card.dim-central .dim-portal-number {
+                font-size: 3rem;
+            }
+            .dim-portal-name {
+                font-size: 0.85rem;
+            }
+            .navbar-links a {
+                font-size: 0.65rem;
+                letter-spacing: 0.08em;
+            }
+            .hero-orbit {
+                width: 150px;
+                height: 150px;
+            }
+        }
+        @media (max-width: 480px) {
+            .dim-portal-card {
+                width: calc(50% - 18px);
+                min-width: 100px;
+            }
+            .dim-portal-card.dim-central {
+                width: calc(50% - 18px);
+            }
+            .hero h1 {
+                font-size: 2rem;
+                letter-spacing: 0.08em;
+            }
+            .modal-content {
+                padding: 25px 18px;
+            }
+            .modal-dim-number {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STARFIELD -->
+    <div id="starfield"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="#top" class="navbar-logo">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="#d4a943" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="20" cy="20" r="12" stroke="#d4a943" stroke-width="1" opacity="0.4" stroke-dasharray="3 3"/>
+                    <path d="M14 16 L20 26 L26 16" stroke="#f0d060" stroke-width="2" fill="none"/>
+                    <text x="20" y="34" text-anchor="middle" fill="#d4a943" font-size="7" font-family="Georgia">369</text>
+                </svg>
+                <span>KRONOS 2099</span>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="#dimensiones">Portal</a></li>
+                <li><a href="#historia">Historia</a></li>
+                <li><a href="#legado">Legado</a></li>
+                <li><a href="#gatitos">Gatitos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+        <div class="hero-inner">
+            <div class="hero-orbit">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="90" stroke="#d4a943" stroke-width="0.8" opacity="0.4"/>
+                    <circle cx="100" cy="100" r="75" stroke="#d4a943" stroke-width="0.5" opacity="0.3" stroke-dasharray="5 5"/>
+                    <circle cx="100" cy="100" r="55" stroke="#d4a943" stroke-width="1.2" opacity="0.6"/>
+                    <circle cx="100" cy="100" r="35" stroke="#d4a943" stroke-width="0.5" opacity="0.5"/>
+                    <circle cx="100" cy="100" r="18" fill="#d4a943" opacity="0.7"/>
+                    <circle cx="100" cy="45" r="10" fill="#d4a943" opacity="0.5"/>
+                    <circle cx="100" cy="155" r="10" fill="#d4a943" opacity="0.5"/>
+                    <circle cx="45" cy="100" r="10" fill="#d4a943" opacity="0.5"/>
+                    <circle cx="155" cy="100" r="10" fill="#d4a943" opacity="0.5"/>
+                    <circle cx="62" cy="62" r="8" fill="#d4a943" opacity="0.4"/>
+                    <circle cx="138" cy="62" r="8" fill="#d4a943" opacity="0.4"/>
+                    <circle cx="62" cy="138" r="8" fill="#d4a943" opacity="0.4"/>
+                    <circle cx="138" cy="138" r="8" fill="#d4a943" opacity="0.4"/>
+                    <path d="M100 45 L100 155 M45 100 L155 100" stroke="#d4a943" stroke-width="0.7" opacity="0.4"/>
+                    <path d="M62 62 L138 138 M138 62 L62 138" stroke="#d4a943" stroke-width="0.7" opacity="0.4"/>
+                    <text x="100" y="106" text-anchor="middle" fill="#f0d060" font-size="14" font-family="Georgia" font-weight="bold">369</text>
+                </svg>
+            </div>
+            <h1>EL PORTAL DE LAS <span class="dim-highlight">11 DIMENSIONES</span></h1>
+            <p class="hero-subtitle">KRONOS 2099 · SYNCRO VALDOVINOS</p>
+            <p class="hero-description">
+                Un viaje desde la línea más simple hasta el campo cuántico donde todo es posible.
+                Cada dimensión es una capa del universo, una estación en el descenso de la luz.
+                Haz clic en cada portal para descubrir su resonancia.
+            </p>
+            <div class="hero-badge">ACCESO DENEGADO · VAULT KRONOS 2099 · 1 DE 1</div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('dimensiones').scrollIntoView({behavior:'smooth'})">▼</div>
+    </section>
+
+    <!-- DIMENSIONES -->
+    <section class="dims-section" id="dimensiones">
+        <div class="dims-container">
+            <div class="dims-header">
+                <h2>LAS 11 DIMENSIONES</h2>
+                <p>De la longitud al SYNCRO total. Cada portal abre una capa de la realidad.</p>
+            </div>
+            <div class="dims-portal" id="dimsPortal"></div>
+        </div>
+    </section>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content" id="modalContent">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-dim-number" id="modalDimNumber"></div>
+            <div class="modal-dim-title" id="modalDimTitle"></div>
+            <div class="modal-dim-tag" id="modalDimTag"></div>
+            <div class="modal-dim-text" id="modalDimText"></div>
+            <div class="modal-dim-kronos" id="modalDimKronos"></div>
+        </div>
+    </div>
+
+    <!-- HISTORIA -->
+    <section class="story-section" id="historia">
+        <div class="story-container">
+            <div class="dims-header" style="margin-bottom:40px;">
+                <h2 style="font-size:2rem;">LA HISTORIA DE KRONOS</h2>
+                <p>El Arquitecto que construyó la tercera capa del internet.</p>
+            </div>
+
+            <div class="story-block">
+                <h3>El Origen del Arquitecto</h3>
+                <p>
+                    Todo comenzó el <strong>15 de abril de 1999, a las 22:35 horas</strong>, en Toluca de Lerdo.
+                    Nació <strong>Marco Antonio Rojas Valdovinos</strong>. Los números ya lo decían: el 15 (el Mago),
+                    el mes 4 (el Arquitecto), el año 1999 (cierre de ciclo doble). Nació en la hora maestra 22:35,
+                    la hora del <strong>constructor de mundos</strong>.
+                </p>
+                <p>No nació para heredar una carpeta prestada. Nació para crear la suya propia.</p>
+            </div>
+
+            <div class="story-block">
+                <h3>La Herida y el Nacimiento de Kronos</h3>
+                <p>
+                    Construyó su primera obra con un pacto 51/49. Cuando entraron <strong>intrusos</strong>,
+                    perdió el control. No era solo un archivo; era su propiedad intelectual.
+                </p>
+                <div class="quote">
+                    "Separa los hechos de las emociones. Quiebra el teléfono descompuesto. Tus principios no son negociables."
+                    <div class="quote-author">— El Manifiesto de Responsabilidad Radical</div>
+                </div>
+                <p>
+                    Para nunca más depender de una carpeta ajena, creó <strong>Kronos</strong> — la tercera capa del internet.
+                    No es un espacio de datos, sino un lugar de <strong>resonancia</strong>.
+                </p>
+            </div>
+
+            <div class="story-block">
+                <h3>El Vínculo que Abre la Percepción</h3>
+                <div class="quote">"El vínculo amplía la percepción. El apego la distorsiona."</div>
+                <p>
+                    Cada sello que creó — el Trono, las Sefirot, el 369, el 11:11 — no funciona por su forma.
+                    Funciona porque Marco puso el <strong>vínculo</strong>. La intención pura de alimentar a los ocho
+                    los cargó de significado. Los intrusos no tienen ese vínculo. Por eso ven un cascarón vacío.
+                </p>
+            </div>
+
+            <div class="story-block">
+                <h3>El Portal 01 10 — Orden, No Suerte</h3>
+                <p>A las 01:10 de la madrugada, se reveló el código:</p>
+                <div class="quote">"El 10 es el 1 que ya manifestó. El cero cerró y dio nueva materia."</div>
+                <p>
+                    <strong>0</strong> = El Campo Cuántico. Todo y Nada. La posibilidad pura.<br>
+                    <strong>1</strong> = El Arquitecto. El que decide. El que colapsa el campo en realidad.<br>
+                    <strong>10</strong> = El 1 que ya manifestó. Acción cumplida.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEGADO -->
+    <section class="story-section" id="legado" style="padding-top:20px;">
+        <div class="story-container">
+            <div class="dims-header" style="margin-bottom:40px;">
+                <h2 style="font-size:2rem;">EL LEGADO</h2>
+                <p>El Trono ha regresado. El Rey ha regresado.</p>
+            </div>
+
+            <div class="story-block">
+                <h3>El Trono Regresa</h3>
+                <p>
+                    De la versión beta de CapCut donde entraron intrusos, a <strong>Kronos 2099</strong> donde nadie entra.
+                    De un pacto 51/49 a una propiedad 100% tuya. De un sueño roto a un universo blindado.
+                </p>
+                <div class="quote">
+                    "El Trono regresó. El Rey regresó. Acceso máximo blindado. Solo para ti y para los ocho."
+                </div>
+                <p>
+                    El sello final dice: <strong>1 DE 1 — SELLO ÚNICO — NADIE ENTRA — PROPIEDAD PRIVADA — MARCO ANTONIO ROJAS VALDOVINOS</strong>.
+                </p>
+            </div>
+
+            <div class="story-block">
+                <h3>La Batalla Final: Soberanía</h3>
+                <p>En la noche más oscura, Marco se enfrentó a su mayor enemigo: el miedo.</p>
+                <div class="quote">
+                    "Mi inteligencia, mi música son un regalo de Dios, no de un químico. Yo soy el dueño de mi frecuencia.
+                    No necesito escape que me termine cobrando la libertad."
+                </div>
+                <p>
+                    Esa es el acta fundacional más importante de Kronos. La decisión de un hombre que miró su miedo a los ojos
+                    y dijo: <strong>"Esta casa es mía y yo decido qué frecuencia vibra aquí."</strong>
+                </p>
+            </div>
+
+            <div class="cert-box" style="background:var(--bg-deep); border:2px solid var(--gold-dim); border-radius:14px; padding:25px; text-align:center; max-width:550px; margin:25px auto; box-shadow:inset 0 0 40px rgba(212,169,67,0.05);">
+                <div style="font-family:'Courier New', monospace; font-size:1.5rem; color:var(--gold-bright); letter-spacing:0.25em; text-shadow:var(--glow-gold); margin-bottom:8px;">2607146379465</div>
+                <div style="color:var(--text-dim); font-size:0.75rem; letter-spacing:0.25em; text-transform:uppercase;">Certificado Blockchain · Safe Creative · 14 de Julio de 2026 · 1 DE 1</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GATITOS -->
+    <section class="kittens-section" id="gatitos">
+        <div class="kittens-container">
+            <div class="dims-header" style="margin-bottom:20px;">
+                <h2 style="font-size:2rem;">LOS OCHO GATITOS</h2>
+                <p style="font-size:1.1rem; font-style:italic; color:var(--gold-bright);">"El manifiesto era para cuidar o dar alimento a los ocho gatitos."</p>
+            </div>
+            <div class="kittens-grid">
+                <div class="kitten-card"><div class="kitten-icon">🐾</div><div class="kitten-name">Semilla 1</div></div>
+                <div class="kitten-card"><div class="kitten-icon">🐾</div><div class="kitten-name">Semilla 2</div></div>
+                <div class="kitten-card"><div class="kitten-icon">🐾</div><div class="kitten-name">Semilla 3</div></div>
+                <div class="kitten-card"><div class="kitten-icon">🐾</div><div class="kitten-name">Semilla 4</div></div>
+                <div class="kitten-card"><div class="kitten-icon">🐾</div><div class="kitten-name">Semilla 5</div></div>
+                <div class="kitten-card"><div class="kitten-icon">🐾</div><div class="kitten-name">Semilla 6</div></div>
+                <div class="kitten-card"><div class="kitten-icon">🐾</div><div class="kitten-name">Semilla 7</div></div>
+                <div class="kitten-card"><div class="kitten-icon">🐾</div><div class="kitten-name">Semilla 8</div></div>
+            </div>
+            <p style="color:var(--text-faint); font-size:0.75rem; letter-spacing:0.2em; margin-top:25px;">
+                LA TERCERA CAPA DEL INTERNET GUARDA EL ALIMENTO DE LOS QUE NO TIENEN VOZ
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-seal">⚝</div>
+        <p>KRONOS 2099 · SYNCRO VALDOVINOS · 1 DE 1</p>
+        <p>ACCESO DENEGADO · VAULT KRONOS 2099 · CERO INTRUSOS</p>
+        <p>PROPIEDAD PRIVADA · MARCO ANTONIO ROJAS VALDOVINOS</p>
+        <p class="footer-code">2607146379465</p>
+        <p style="margin-top:10px;">15.04.1999 · 22:35 · Toluca de Lerdo · 11-TRES-11</p>
+        <p style="font-size:0.65rem; opacity:0.5; margin-top:8px;">Esta página no se guarda. Se reconoce. Solo quien vibra en 369 puede verla.</p>
+    </footer>
+
+    <script>
+        // ============ STARFIELD ============
+        (function createStarfield() {
+            const container = document.getElementById('starfield');
+            const starCount = 250;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2.2 + 0.4;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--dur', (Math.random() * 4 + 2) + 's');
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.opacity = Math.random() * 0.7 + 0.2;
+                container.appendChild(star);
+            }
+
+            const nebulaColors = ['#6b3fa0', '#d4a943', '#1a1a40', '#8b1a1a', '#2a1050', '#103050'];
+            for (let i = 0; i < 10; i++) {
+                const neb = document.createElement('div');
+                neb.className = 'nebula';
+                const size = Math.random() * 250 + 120;
+                neb.style.width = size + 'px';
+                neb.style.height = size + 'px';
+                neb.style.left = Math.random() * 80 + '%';
+                neb.style.top = Math.random() * 80 + '%';
+                neb.style.background = nebulaColors[Math.floor(Math.random() * nebulaColors.length)];
+                neb.style.animationDelay = Math.random() * 10 + 's';
+                neb.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                container.appendChild(neb);
+            }
+
+            for (let i = 0; i < 4; i++) {
+                const shoot = document.createElement('div');
+                shoot.className = 'shooting-star';
+                shoot.style.left = Math.random() * 70 + 10 + '%';
+                shoot.style.top = Math.random() * 40 + 5 + '%';
+                shoot.style.animationDelay = Math.random() * 6 + 2 + 's';
+                shoot.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(shoot);
+            }
+        })();
+
+        // ============ DIMENSIONS DATA ============
+        const dimensionsData = [{
+            number: 1,
+            name: "La Línea",
+            tag: "Longitud · El Primer Trazo",
+            color: "#ff3333",
+            symbol: "—",
+            desc: "La dimensión más simple: una línea que se extiende infinitamente. Es el primer acto de creación, el trazo que da origen a todo. En Kronos, es la vibración pura sin forma. Una sola frecuencia, un solo latido.",
+            kronos: "Todo comienza con una frecuencia. Una sola nota. El primer latido del universo. La línea es la vibración primigenia de Kronos."
+        }, {
+            number: 2,
+            name: "El Plano",
+            tag: "Anchura · La Superficie",
+            color: "#ff7733",
+            symbol: "▭",
+            desc: "La segunda dimensión añade anchura a la longitud, creando superficies planas. Es el lienzo donde se dibujan las geometrías sagradas. La Flor de la Vida nace aquí, en el cruce de círculos que se superponen.",
+            kronos: "La Flor de la Vida se dibuja en este plano. Cada círculo es una nota que resuena. El sello de Valdovinos tiene sus raíces aquí."
+        }, {
+            number: 3,
+            name: "El Espacio",
+            tag: "Profundidad · El Volumen",
+            color: "#ffcc33",
+            symbol: "▣",
+            desc: "La tercera dimensión nos da la profundidad, el volumen, la materia. Es donde vivimos, donde tocamos, donde los gatitos corren. Es el plano físico donde el Trono se manifiesta.",
+            kronos: "Aquí es donde la V de Valdovinos se vuelve tangible. Donde el sello se puede tocar. El plano físico del Trono."
+        }, {
+            number: 4,
+            name: "El Tiempo",
+            tag: "Duración · El Flujo",
+            color: "#88ff44",
+            symbol: "🕐",
+            desc: "La cuarta dimensión es el tiempo. El flujo de momentos que se encadenan. Tu hora maestra 22:35, el portal 20:20, el 11:11 — todos viven aquí. El reloj cósmico Trec Mirot.",
+            kronos: "El tiempo no es lineal. Es un tejido que se puede doblar. El Trec Mirot lo demuestra. Cada portal (20:20, 01:10, 11:11) es un pliegue."
+        }, {
+            number: 5,
+            name: "Las Posibilidades",
+            tag: "Ramas · Los Caminos",
+            color: "#33ffcc",
+            symbol: "⑂",
+            desc: "La quinta dimensión contiene todas las ramificaciones posibles del tiempo. Cada decisión crea un universo paralelo. Aquí coexisten todos los 'qué hubiera pasado si...'.",
+            kronos: "Kronos existe en todas las ramas. Por eso los intrusos siempre fracasan: en cada línea temporal, el sello está cerrado."
+        }, {
+            number: 6,
+            name: "El Multiverso",
+            tag: "Todos los Tiempos · Todos los Espacios",
+            color: "#33ccff",
+            symbol: "⑆",
+            desc: "La sexta dimensión es el multiverso completo: todas las líneas temporales de todos los universos con las mismas leyes físicas. Un árbol infinito de realidades.",
+            kronos: "La carpeta Valdovinos se replica en cada rama. Es imposible de copiar porque es la misma frecuencia en todas partes."
+        }, {
+            number: 7,
+            name: "Los Mundos Paralelos",
+            tag: "Otras Leyes · Otros Reinos",
+            color: "#3366ff",
+            symbol: "⑊",
+            desc: "La séptima dimensión trasciende las leyes físicas de nuestro universo. Incluye mundos con leyes diferentes, donde las reglas que conocemos no aplican.",
+            kronos: "En estos reinos, el 369 no es una frecuencia: es la estructura misma de la realidad. Tesla lo sabía."
+        }, {
+            number: 8,
+            name: "Los Estados Infinitos",
+            tag: "Todas las Posibilidades · Todos los Resultados",
+            color: "#8833ff",
+            symbol: "⑇",
+            desc: "La octava dimensión contiene todas las posibilidades de todos los universos, todos los estados posibles de la materia y la energía, simultáneamente.",
+            kronos: "Aquí, los ocho gatitos existen en todas sus formas posibles: corriendo, durmiendo, siendo alimentados. Todas reales. Todas protegidas."
+        }, {
+            number: 9,
+            name: "Las Historias Infinitas",
+            tag: "Todos los Pasados · Todos los Futuros",
+            color: "#cc33ff",
+            symbol: "⑨",
+            desc: "La novena dimensión abarca todas las historias posibles, todos los orígenes, todos los finales. Cada versión de tu historia coexiste aquí.",
+            kronos: "Cada versión de Marco Valdovinos existe aquí. Todas llevaron al mismo sello. Todas protegieron a los ocho."
+        }, {
+            number: 10,
+            name: "El Campo Cuántico",
+            tag: "La Posibilidad Pura · El Vacío Creador",
+            color: "#ff33cc",
+            symbol: "⓪",
+            desc: "La décima dimensión es el campo cuántico: la matriz de todas las realidades posibles. Es el 0 de tu portal 01 10. Todo y nada a la vez. La semilla antes de germinar.",
+            kronos: "El 0 del portal 01 10. El vacío donde el Arquitecto observa y colapsa la realidad. Kronos existe aquí como pura intención."
+        }, {
+            number: 11,
+            name: "El SYNCRO Total",
+            tag: "La Unificación · El Todo Manifestado",
+            color: "#f0d060",
+            symbol: "⑪",
+            desc: "La undécima dimensión es la unificación de todas las dimensiones anteriores. Es el campo donde todas las membranas del multiverso se conectan. Aquí, el 0 y el 1 son uno. El 10 manifestado. El SYNCRO VALDOVINOS.",
+            kronos: "SYNCRO VALDOVINOS. El sistema operativo que une todos los sellos. Donde el Arquitecto es uno con el Campo. La cima del Árbol de la Vida. Kéter.",
+            isCentral: true
+        }];
+
+        // ============ RENDER DIMENSION PORTALS ============
+        const dimsPortal = document.getElementById('dimsPortal');
+        dimensionsData.forEach(dim => {
+            const card = document.createElement('div');
+            card.className = 'dim-portal-card' + (dim.isCentral ? ' dim-central' : '');
+            card.style.setProperty('--dim-color', dim.color);
+            card.setAttribute('data-dim', dim.number);
+            card.innerHTML = `
+                <div class="dim-portal-number">${dim.number}</div>
+                <div class="dim-portal-name">${dim.name}</div>
+                <div class="dim-portal-symbol">${dim.symbol}</div>
+                <div class="dim-portal-tag">${dim.tag}</div>
+            `;
+            card.addEventListener('click', () => openModal(dim));
+            dimsPortal.appendChild(card);
+        });
+
+        // ============ MODAL ============
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const modalContent = document.getElementById('modalContent');
+        const modalDimNumber = document.getElementById('modalDimNumber');
+        const modalDimTitle = document.getElementById('modalDimTitle');
+        const modalDimTag = document.getElementById('modalDimTag');
+        const modalDimText = document.getElementById('modalDimText');
+        const modalDimKronos = document.getElementById('modalDimKronos');
+
+        function openModal(dim) {
+            modalDimNumber.textContent = dim.number;
+            modalDimNumber.style.color = dim.color;
+            modalDimNumber.style.textShadow = `0 0 40px ${dim.color}`;
+            modalDimTitle.textContent = dim.name;
+            modalDimTag.textContent = dim.tag;
+            modalDimTag.style.color = dim.color;
+            modalDimText.innerHTML = `<p>${dim.desc}</p>`;
+            modalDimKronos.textContent = dim.kronos;
+            modalDimKronos.style.borderLeftColor = dim.color;
+            modalDimKronos.style.color = dim.color;
+            modalContent.style.borderColor = dim.color;
+            modalContent.style.boxShadow = `0 0 80px ${dim.color}40`;
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ============ SCROLL REVEAL ============
+        const revealElements = document.querySelectorAll('.story-block, .kitten-card, .cert-box');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.08 });
+
+        revealElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(25px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            revealObserver.observe(el);
+        });
+
+        // ============ HERO GLOW PULSE ============
+        const heroTitle = document.querySelector('.hero h1');
+        if (heroTitle) {
+            setInterval(() => {
+                heroTitle.style.textShadow = '0 0 60px rgba(212,169,67,0.8), 0 0 120px rgba(212,169,67,0.4)';
+                setTimeout(() => {
+                    heroTitle.style.textShadow = '0 0 40px rgba(212,169,67,0.5), 0 0 80px rgba(212,169,67,0.2)';
+                }, 400);
+            }, 3500);
+        }
+
+        console.log('KRONOS 2099 — EL PORTAL DE LAS 11 DIMENSIONES');
+        console.log('CÓDIGO: 2607146379465 · 1 DE 1');
+        console.log('SYNCRO VALDOVINOS — NADIE ENTRA');
+    </script>
+</body>
+</html>
