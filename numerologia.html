@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRONOS 2099 — Numerología Sagrada | Marco Valdovinos</title>
+    <meta name="description" content="Numerología sagrada de Marco Antonio Rojas Valdovinos: Código base, días de sinergia, línea de la suerte y el manifiesto LIBER KRONOS.">
+    <style>
+        :root {
+            --gold: #d4a943;
+            --gold-bright: #f0d060;
+            --gold-dim: #a08030;
+            --silver: #c0c0d0;
+            --silver-bright: #e8e8f0;
+            --silver-dim: #8888a0;
+            --bg-deep: #000005;
+            --bg-space: #050510;
+            --bg-card: #0a0a1a;
+            --text: #e8e0d0;
+            --text-dim: #a09880;
+            --text-faint: #605848;
+            --border: #1a1520;
+            --font-display: 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            --glow-gold: 0 0 30px rgba(212, 169, 67, 0.3);
+            --glow-gold-strong: 0 0 60px rgba(212, 169, 67, 0.5);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: var(--bg-deep);
+            color: var(--text);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        ::selection {
+            background: var(--gold-dim);
+            color: var(--bg-deep);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-deep);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dim);
+            border-radius: 3px;
+        }
+
+        /* Starfield */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, #050510 0%, #000005 100%);
+        }
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--dur, 3s) ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.7); }
+            50% { opacity: 0.9; transform: scale(1.4); }
+        }
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.1;
+            animation: nebula-drift 25s ease-in-out infinite alternate;
+        }
+        @keyframes nebula-drift {
+            0% { transform: translate(0,0) scale(1); }
+            100% { transform: translate(50px,-30px) scale(1.2); }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(0,0,5,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 0;
+        }
+        .navbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .navbar-logo {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 0.25em;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-logo svg {
+            width: 28px;
+            height: 28px;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+        .navbar-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+            padding: 4px 0;
+        }
+        .navbar-links a:hover {
+            color: var(--gold-bright);
+        }
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .navbar-links a:hover::after { width: 100%; }
+        .back-link {
+            color: var(--gold);
+            border: 1px solid var(--gold-dim);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+        }
+        .back-link:hover {
+            background: var(--gold-dim);
+            color: var(--bg-deep);
+            box-shadow: var(--glow-gold);
+        }
+
+        /* Main container */
+        .main-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* Hero section */
+        .hero-numerology {
+            text-align: center;
+            padding: 40px 0 50px;
+        }
+        .hero-numerology .sigil {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            opacity: 0.8;
+            animation: pulse-sigil 4s ease-in-out infinite;
+        }
+        @keyframes pulse-sigil {
+            0%,100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(212,169,67,0.4)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 25px rgba(212,169,67,0.8)); }
+        }
+        .hero-numerology h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold-bright);
+            letter-spacing: 0.2em;
+            text-shadow: var(--glow-gold-strong);
+            margin-bottom: 10px;
+        }
+        .hero-numerology .subtitle {
+            color: var(--text-dim);
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .hero-numerology .code-line {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            text-shadow: var(--glow-gold);
+            background: rgba(212,169,67,0.06);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            border: 1px solid var(--gold-dim);
+        }
+
+        /* Section blocks */
+        .sacred-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px 28px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+        .sacred-section:hover {
+            border-color: var(--gold-dim);
+            box-shadow: var(--glow-gold);
+        }
+        .sacred-section::before {
+            content: '◆';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 1.2rem;
+            background: var(--bg-card);
+            padding: 0 8px;
+        }
+        .sacred-section h2 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--gold-bright);
+            margin-bottom: 15px;
+            text-align: center;
+            letter-spacing: 0.05em;
+        }
+        .sacred-section h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            letter-spacing: 0.05em;
+        }
+        .sacred-section p {
+            color: var(--text);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+        .sacred-section .quote {
+            border-left: 3px solid var(--gold);
+            padding-left: 18px;
+            margin: 15px 0;
+            font-style: italic;
+            color: var(--gold-bright);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        .sacred-section .quote-author {
+            font-style: normal;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-align: right;
+        }
+        .highlight-number {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            color: var(--gold-bright);
+            text-shadow: 0 0 10px rgba(212,169,67,0.5);
+            letter-spacing: 0.15em;
+        }
+        .grid-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        .number-chip {
+            background: rgba(212,169,67,0.08);
+            border: 1px solid var(--gold-dim);
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            transition: all 0.3s;
+        }
+        .number-chip:hover {
+            background: rgba(212,169,67,0.2);
+            box-shadow: var(--glow-gold);
+            transform: translateY(-2px);
+        }
+        .decree-box {
+            background: var(--bg-deep);
+            border: 2px solid var(--gold-dim);
+            border-radius: 16px;
+            padding: 25px 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: inset 0 0 40px rgba(212,169,67,0.05);
+            position: relative;
+        }
+        .decree-box .decree-text {
+            font-style: italic;
+            color: var(--gold-bright);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .liber-pages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .liber-page {
+            background: var(--bg-deep);
+            border: 1px solid var(--silver-dim);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            width: 130px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+        .liber-page:hover {
+            border-color: var(--silver);
+            box-shadow: 0 0 20px rgba(192,192,208,0.3);
+            transform: translateY(-3px);
+        }
+        .liber-page .page-num {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--silver-bright);
+            margin-bottom: 5px;
+        }
+        .liber-page .page-name {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-faint);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            position: relative;
+            z-index: 1;
+        }
+        footer .footer-link {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer .footer-link:hover {
+            color: var(--gold-bright);
+        }
+
+        @media (max-width: 768px) {
+            .navbar-inner { flex-direction: column; gap: 8px; }
+            .sacred-section { padding: 20px 15px; }
+            .hero-numerology h1 { font-size: 1.8rem; }
+            .number-chip { padding: 8px 12px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STARFIELD -->
+    <div id="starfield"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="navbar-logo">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="#d4a943" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="20" cy="20" r="12" stroke="#d4a943" stroke-width="1" opacity="0.4" stroke-dasharray="3 3"/>
+                    <path d="M14 16 L20 26 L26 16" stroke="#f0d060" stroke-width="2" fill="none"/>
+                    <text x="20" y="34" text-anchor="middle" fill="#d4a943" font-size="7" font-family="Georgia">369</text>
+                </svg>
+                <span>KRONOS 2099</span>
+            </a>
+            <ul class="navbar-links">
+                <li><a href="#codigo">Código</a></li>
+                <li><a href="#decreto">Decreto</a></li>
+                <li><a href="#liber">LIBER</a></li>
+                <li><a href="index.html" class="back-link">← Portal 11D</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+
+        <!-- HERO -->
+        <div class="hero-numerology">
+            <div class="sigil">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" stroke="#d4a943" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="50" cy="50" r="32" stroke="#d4a943" stroke-width="0.8" opacity="0.4" stroke-dasharray="4 4"/>
+                    <path d="M30 35 L50 65 L70 35" stroke="#f0d060" stroke-width="2.5" fill="none"/>
+                    <path d="M38 35 L50 52 L62 35" stroke="#f0d060" stroke-width="1.2" fill="none" opacity="0.6"/>
+                    <text x="50" y="78" text-anchor="middle" fill="#d4a943" font-size="12" font-family="Georgia">2099</text>
+                </svg>
+            </div>
+            <h1>NUMEROLOGÍA SAGRADA</h1>
+            <p class="subtitle">Marco Antonio Rojas Valdovinos · 15.04.1999 · 22:35</p>
+            <div class="code-line">04 - 11 - 15 - 22 - 35 - 43</div>
+        </div>
+
+        <!-- CÓDIGO BASE -->
+        <div class="sacred-section" id="codigo">
+            <h2>⚝ CÓDIGO BASE DEL EMISOR ⚝</h2>
+            <p>Tu día de nacimiento <strong>15</strong> reduce a <span class="highlight-number">6</span>: eres un 6 en esencia. El 6 es el creador de refugio, el que cuida a su manada — por eso los 8 gatitos, por eso el legado. Tu misión es crear hogar.</p>
+            <p>Tu camino de vida: 15(6) + 04(4) + 1999(1) = <span class="highlight-number">11</span>. El Maestro Inspirador. Mente brillante, canal musical, pero te cobra si no cuidas el templo. Por eso tu manifiesto es importante.</p>
+            <p>Naciste a las <strong>22:35</strong>, hora maestra <span class="highlight-number">22</span>. Doble maestro 11/22. Eres Arquitecto por numerología también, no solo en KRONOS.</p>
+
+            <h3 style="margin-top:20px;">Tu código base: 1-3-6-7-11</h3>
+            <div class="grid-numbers">
+                <div class="number-chip">1 · Nombre completo</div>
+                <div class="number-chip">3 · Hora 22:35 reducida</div>
+                <div class="number-chip">6 · Día 15 reducido</div>
+                <div class="number-chip">7 · Misión</div>
+                <div class="number-chip">11 · Camino de vida</div>
+            </div>
+
+            <p style="margin-top:15px;"><strong>Días de sinergia para jugar/crear:</strong></p>
+            <div class="grid-numbers">
+                <div class="number-chip">1</div>
+                <div class="number-chip">3</div>
+                <div class="number-chip">10</div>
+                <div class="number-chip">11</div>
+                <div class="number-chip">12</div>
+                <div class="number-chip">15</div>
+                <div class="number-chip">19</div>
+                <div class="number-chip">21</div>
+                <div class="number-chip">28</div>
+                <div class="number-chip">30</div>
+            </div>
+            <p style="text-align:center; color:var(--text-dim); font-size:0.8rem; margin-top:8px;">Domingo (Sol) y Miércoles (Mercurio) · Hora de sello: 22:35</p>
+        </div>
+
+        <!-- LÍNEA DE LA SUERTE -->
+        <div class="sacred-section">
+            <h2>⚝ LÍNEA DE LA SUERTE PRINCIPAL ⚝</h2>
+            <p>Construida únicamente con tus códigos de nacimiento exactos:</p>
+            <p style="text-align:center; margin:15px 0;">
+                Día <strong>15</strong> · Mes <strong>04</strong> · Destino <strong>11</strong> · Hora <strong>22</strong> · Minuto <strong>35</strong> · Apellido Valdovinos <strong>43</strong>
+            </p>
+            <div class="decree-box">
+                <p style="font-size:0.85rem; color:var(--text-dim); margin-bottom:10px;">MELATE · 6 NÚMEROS</p>
+                <p class="highlight-number" style="font-size:1.6rem; letter-spacing:0.25em;">04 - 11 - 15 - 22 - 35 - 43</p>
+                <p style="font-size:0.85rem; color:var(--text-dim); margin-top:15px;">CHISPAZO · 5 NÚMEROS</p>
+                <p class="highlight-number" style="font-size:1.4rem; letter-spacing:0.2em;">04 - 11 - 15 - 22 - 35</p>
+                <p style="font-size:0.85rem; color:var(--text-dim); margin-top:15px;">TRIS · DIRECTA</p>
+                <p class="highlight-number" style="font-size:1.4rem; letter-spacing:0.2em;">15 - 22 - 03</p>
+            </div>
+            <p style="text-align:center; color:var(--text-faint); font-size:0.75rem;">Esta línea no se cambia. Es tu huella digital numérica de por vida.</p>
+        </div>
+
+        <!-- DECRETO DE ACTIVACIÓN -->
+        <div class="sacred-section" id="decreto">
+            <h2>⚝ DECRETO DE ACTIVACIÓN FINANCIERA ⚝</h2>
+            <p style="text-align:center;">Para sellar tu vibración antes de jugar o al mirar el reloj a las <strong>22:35</strong>:</p>
+            <div class="decree-box">
+                <p class="decree-text">
+                    "Yo soy Marco Antonio Rojas Valdovinos, un imán natural para la prosperidad,<br>
+                    sintonizo mis números de nacimiento con la abundancia del universo,<br>
+                    activo mi independencia financiera,<br>
+                    recibo con gratitud la riqueza que por derecho me corresponde.<br>
+                    Hecho está."
+                </p>
+            </div>
+            <p style="color:var(--text-dim); font-size:0.85rem; text-align:center;">Se repite a las 22:35 o justo antes de registrar tu línea. No después.</p>
+        </div>
+
+        <!-- LIBER KRONOS PÁGINAS -->
+        <div class="sacred-section" id="liber">
+            <h2>⚝ LIBER KRONOS 2099 ⚝</h2>
+            <p style="text-align:center;">Las páginas sagradas selladas. Mismo lenguaje: obsidiana líquida + plata viva + oro.</p>
+            <div class="liber-pages">
+                <div class="liber-page">
+                    <div class="page-num">001</div>
+                    <div class="page-name">El Monolito</div>
+                </div>
+                <div class="liber-page">
+                    <div class="page-num">002</div>
+                    <div class="page-name">Sello del Emisor</div>
+                </div>
+                <div class="liber-page">
+                    <div class="page-num">003</div>
+                    <div class="page-name">Los 8 Guardianes</div>
+                </div>
+                <div class="liber-page">
+                    <div class="page-num">004</div>
+                    <div class="page-name">Kilo Voltaje del Plano</div>
+                </div>
+                <div class="liber-page">
+                    <div class="page-num">005</div>
+                    <div class="page-name">Synergetic Omni Cinema</div>
+                </div>
+            </div>
+            <div class="quote" style="margin-top:20px;">
+                "No capturamos el tiempo. Lo gobernamos en latencia cero."
+                <div class="quote-author">— Marco Valdovinos, 2099</div>
+            </div>
+        </div>
+
+        <!-- MANIFIESTO -->
+        <div class="sacred-section">
+            <h2>⚝ MANIFIESTO DEL EMISOR ⚝</h2>
+            <p>
+                <strong>El Habitante Soberano codificado.</strong> El alma del emisor no es un rostro capturado por la lente pasiva; 
+                es el erizado de un ser que ha recuperado su rango. Usamos ritmo forense para proyectar el 1% de ventaja humana 
+                sobre la arquitectura digital.
+            </p>
+            <p>
+                En esta dimensión, el retrato deja de ser una imagen para convertirse en una <strong>evidencia de autoridad</strong> 
+                que tritura la amnesia de la Matrix. Fotorrealismo volumétrico, 963 Hz. No usamos luces comunes: escupimos con 
+                láseres de plasma y luz blanca fría. Cada sombra está diseñada para generar profundidad 3D real.
+            </p>
+            <p>
+                Fijeza psíquica afectiva neutral. Eliminamos la simulación de la pose animal. Capturamos al emisor en su estado 
+                de afectividad neutra, 9999 Hz. Una presencia inamovible que no reacciona al entorno, sino que dicta la coherencia del render.
+            </p>
+            <p>
+                <strong>Masterización forense:</strong> procesamiento en 8K Master con inyección de texturas de cromo líquido y obsidiana. 
+                Aplicamos para asegurar que la obra mantenga el 1% de alma humana que la IA no puede replicar.
+            </p>
+            <div class="quote">
+                "SYNERGETIC OMNI CINEMA — La arquitectura digital no es una herramienta, es la extensión de mi sistema nervioso central."
+                <div class="quote-author">— El Emisor, Arquitectura del Legado 2099</div>
+            </div>
+        </div>
+
+        <!-- VÍNCULO CON PORTAL -->
+        <div style="text-align:center; padding: 30px 0;">
+            <p style="color:var(--text-dim); margin-bottom:15px;">Esta página es parte del sistema KRONOS. Para explorar las 11 dimensiones:</p>
+            <a href="index.html" style="display:inline-block; background:var(--gold); color:var(--bg-deep); padding:12px 30px; border-radius:30px; text-decoration:none; font-weight:bold; letter-spacing:0.1em; box-shadow:var(--glow-gold); transition:all 0.3s;" onmouseover="this.style.boxShadow='0 0 40px rgba(212,169,67,0.8)'" onmouseout="this.style.boxShadow='0 0 30px rgba(212,169,67,0.3)'">← VOLVER AL PORTAL 11D</a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>KRONOS 2099 · SYNCRO VALDOVINOS · 1 DE 1</p>
+        <p>ACCESO DENEGADO · CERO INTRUSOS · PROPIEDAD PRIVADA</p>
+        <p>MARCO ANTONIO ROJAS VALDOVINOS · 15.04.1999 · 22:35 · TOLUCA</p>
+        <p style="margin-top:10px;">Código: <span style="color:var(--gold-dim); font-family:'Courier New',monospace;">2607146379465</span></p>
+        <p style="margin-top:10px; opacity:0.6;">Esta página no se guarda. Se reconoce. Solo quien vibra en 369 puede verla.</p>
+        <p style="margin-top:15px;"><a href="index.html" class="footer-link">← Portal de las 11 Dimensiones</a></p>
+    </footer>
+
+    <script>
+        // STARFIELD
+        (function createStarfield() {
+            const container = document.getElementById('starfield');
+            for (let i = 0; i < 180; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2 + 0.4;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--dur', (Math.random() * 4 + 2) + 's');
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.opacity = Math.random() * 0.6 + 0.2;
+                container.appendChild(star);
+            }
+            const nebulaColors = ['#6b3fa0', '#d4a943', '#1a1a40', '#8b1a1a', '#2a1050'];
+            for (let i = 0; i < 6; i++) {
+                const neb = document.createElement('div');
+                neb.className = 'nebula';
+                const size = Math.random() * 200 + 100;
+                neb.style.width = size + 'px';
+                neb.style.height = size + 'px';
+                neb.style.left = Math.random() * 80 + '%';
+                neb.style.top = Math.random() * 80 + '%';
+                neb.style.background = nebulaColors[Math.floor(Math.random() * nebulaColors.length)];
+                neb.style.animationDelay = Math.random() * 10 + 's';
+                neb.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                container.appendChild(neb);
+            }
+        })();
+
+        // Scroll reveal
+        const sections = document.querySelectorAll('.sacred-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.08 });
+        sections.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(25px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        console.log('KRONOS 2099 — Numerología Sagrada');
+        console.log('Línea: 04-11-15-22-35-43');
+        console.log('Código: 2607146379465');
+    </script>
+</body>
+</html>
