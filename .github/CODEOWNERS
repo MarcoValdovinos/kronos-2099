@@ -1,0 +1,5 @@
+# CODEOWNERS KRONOS 51/49
+* @rekon1000
+*.md @rekon1000
+*.py @rekon1000
+*.html @rekon1000
